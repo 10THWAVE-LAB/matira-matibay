@@ -23,14 +23,15 @@ svg.ic{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-wid
 .sidebar{display:none}
 .wrap{max-width:1180px;margin:0 auto;padding:14px 16px calc(104px + var(--sab))}
 header{position:sticky;top:0;z-index:40;background:#fff8e8;border-bottom:3px solid #17130c;padding-top:var(--sat)}
-.hbar{max-width:1180px;margin:0 auto;padding:14px 16px 12px;display:flex;align-items:center;gap:10px}
-.logo{display:flex;align-items:center;gap:10px;min-width:0}
+.hbar{max-width:1180px;margin:0 auto;padding:14px 16px 12px;display:flex;align-items:center;gap:8px}
+.logo{display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}
+.logo>div{min-width:0}
 .logo-badge{width:44px;height:44px;flex:0 0 44px;border-radius:10px;background:#ff7a1a;border:3px solid #17130c;box-shadow:3px 3px 0 #17130c;transform:rotate(-4deg);display:grid;place-items:center;color:#17130c}
 .logo-badge svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.logo h1{font-size:25px;font-weight:900;font-style:italic;letter-spacing:.5px;line-height:1;white-space:nowrap;color:#17130c}
+.logo h1{font-size:clamp(15px,5.4vw,25px);font-weight:900;font-style:italic;letter-spacing:.2px;line-height:1;white-space:nowrap;color:#17130c}
 .logo h1 span{color:#17130c}
-.logo small{display:block;font-size:11px;font-weight:700;letter-spacing:2.5px;color:#d95d00;font-style:normal;margin-top:4px;white-space:nowrap}
-.profile{margin-left:auto;display:flex;align-items:center;gap:8px}
+.logo small{display:block;font-size:clamp(8.5px,2.7vw,11px);font-weight:700;letter-spacing:.2em;color:#d95d00;font-style:normal;margin-top:4px;white-space:nowrap}
+.profile{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
 .avatar{width:38px;height:38px;flex:none;border-radius:50%;background:#17130c;color:#fff1d4;border:3px solid #17130c;display:grid;place-items:center;font-weight:900;font-size:16px}
 .pname{font-weight:800;font-size:13px;color:#17130c;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .iconbtn{width:38px;height:38px;flex:none;border-radius:10px;border:3px solid #17130c;background:#fff;box-shadow:3px 3px 0 #17130c;display:grid;place-items:center;color:#17130c}
@@ -55,8 +56,8 @@ section.view.active{display:block;animation:fade .18s ease}
 .sec-sub{color:#5c5340;font-size:13px;margin:0 2px 12px;line-height:1.45;font-weight:600}
 
 /* match cards — exact Option C */
-.grid{display:grid;grid-template-columns:1fr;gap:12px}
-.match{background:#fffdf6;border:3px solid #17130c;border-radius:14px;box-shadow:5px 5px 0 #17130c;padding:13px 14px 14px;position:relative}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.match{min-width:0;background:#fffdf6;border:3px solid #17130c;border-radius:14px;box-shadow:5px 5px 0 #17130c;padding:13px 14px 14px;position:relative}
 .match-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
 .match-no{font-size:10px;letter-spacing:2px;font-weight:800;color:#d95d00}
 .status{font-size:10px;font-weight:800;letter-spacing:1px;padding:3px 9px;border-radius:20px;border:2.5px solid #17130c;background:#ffb020;box-shadow:2px 2px 0 #17130c;white-space:nowrap}
@@ -151,7 +152,7 @@ footer{color:#5c5340;font-size:12px;font-weight:600;text-align:center;line-heigh
   body{display:grid;grid-template-columns:252px 1fr}
   .sidebar{display:flex;flex-direction:column;gap:8px;position:sticky;top:0;height:100dvh;padding:24px 18px;border-right:3px solid #17130c;background:#fff8e8}
   .sidebar .logo{margin-bottom:22px}
-  .sidebar .logo h1{font-size:22px}
+  .sidebar .logo h1{font-size:clamp(18px,1.55vw,22px)}
   .sidebar .logo small{font-size:10px;letter-spacing:1.6px}
   .odd b{font-size:11.5px;letter-spacing:0}
   .sidebar button.nav{display:flex;align-items:center;gap:12px;padding:14px 15px;border-radius:12px;font-weight:800;color:#5c5340;text-align:left;font-size:15px;border:2.5px solid transparent}
@@ -160,14 +161,16 @@ footer{color:#5c5340;font-size:12px;font-weight:600;text-align:center;line-heigh
   .maincol{min-width:0}
   .bottomnav{display:none}
   .wrap{padding-bottom:44px}
-  .grid{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .overlay{align-items:center;padding:20px}
   .sheet{border-radius:20px;border-bottom:3px solid #17130c;box-shadow:6px 6px 0 #17130c}
   .toast{bottom:34px}
 }
-@media(min-width:1280px){.grid{grid-template-columns:1fr 1fr 1fr}}
+@media(min-width:1280px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.pname{display:none}}
-@media(max-width:380px){.logo h1{font-size:21px}.logo small{font-size:9.5px;letter-spacing:1.8px}.logo-badge{width:40px;height:40px;flex-basis:40px}.balance-card strong{font-size:26px}.balance-card .note{max-width:92px}}
+@media(max-width:430px){.hbar{padding:12px 12px 10px;gap:6px}.logo{gap:8px}.logo-badge{width:40px;height:40px;flex-basis:40px}.logo-badge svg{width:23px;height:23px}.profile{gap:6px}.avatar{width:35px;height:35px}.iconbtn{width:35px;height:35px}}
+@media(max-width:380px){.logo-badge{width:37px;height:37px;flex-basis:37px}.avatar{width:33px;height:33px}.iconbtn{width:33px;height:33px}.balance-card strong{font-size:26px}.balance-card .note{max-width:92px}}
+@media(max-width:340px){.hbar{padding-left:10px;padding-right:10px}.logo{gap:7px}.logo-badge{width:34px;height:34px;flex-basis:34px;border-radius:9px}.logo-badge svg{width:20px;height:20px}.avatar{width:31px;height:31px;font-size:14px}.iconbtn{width:31px;height:31px}}
 </style>
 </head>
 <body>
