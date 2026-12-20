@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MATIRA MATIBAY — AHON DAY 2 Fliptop Demo Pusta</title>
-<meta name="description" content="MATIRA MATIBAY demo pusta for AHON DAY 2 Fliptop. Demo coins only, dili tinuod kwarta.">
+<title>MATIRA MATIBAY — AHON DAY 2 Fliptop Pusta</title>
+<meta name="description" content="MATIRA MATIBAY pusta for AHON DAY 2 Fliptop. Free coins only, dili tinuod kwarta.">
 <style>
 :root{
   --ink:#17130c;--cream:#fff1d4;--paper:#fff8e8;--card:#fffdf6;
@@ -94,8 +94,8 @@ section.view.active{display:block;animation:fade .18s ease}
 .btn-sm{min-height:46px;padding:9px 14px;font-size:13.5px}
 .empty{background:#fffdf6;border:3px dashed #17130c;border-radius:14px;padding:30px 18px;text-align:center;color:#5c5340;line-height:1.55;font-size:14px;font-weight:600}
 .empty .ic{width:34px;height:34px;margin:0 auto 8px;color:#d95d00}
-.demo-banner{display:flex;gap:10px;align-items:flex-start;background:#ffb020;border:3px solid #17130c;border-radius:14px;box-shadow:5px 5px 0 #17130c;color:#17130c;padding:12px 14px;font-size:13.5px;font-weight:700;line-height:1.45;margin:0 0 14px}
-.demo-banner .ic{margin-top:1px}
+.info-banner{display:flex;gap:10px;align-items:flex-start;background:#ffb020;border:3px solid #17130c;border-radius:14px;box-shadow:5px 5px 0 #17130c;color:#17130c;padding:12px 14px;font-size:13.5px;font-weight:700;line-height:1.45;margin:0 0 14px}
+.info-banner .ic{margin-top:1px}
 
 .board-row{display:flex;align-items:center;gap:12px;background:#fffdf6;border:3px solid #17130c;border-radius:14px;box-shadow:4px 4px 0 #17130c;padding:13px 15px;margin-bottom:11px}
 .board-row.me{background:#ffe3ae}
@@ -217,8 +217,8 @@ footer{color:#5c5340;font-size:12px;font-weight:600;text-align:center;line-heigh
   <button class="nav" data-view="cards"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="3" width="13" height="18" rx="2"/><path d="M17 7h1a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1M8 8h5M8 12h5"/></svg>Cards</button>
   <button class="nav" data-view="bets"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8z"/><path d="M13 6v2m0 3v2m0 3v2"/></svg>My Bets</button>
   <button class="nav" data-view="board"><svg class="ic" viewBox="0 0 24 24"><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4a3 3 0 0 0 3 5m10-5h3a3 3 0 0 1-3 5"/></svg>Leaderboard</button>
-  <button class="nav" data-view="settle"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg>Settle (Demo)</button>
-  <div class="side-note">Demo coins only — dili tinuod kwarta. Walay deposit, walay withdraw, walay cash-out.</div>
+  <button class="nav" data-view="settle"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2"/></svg>Settle</button>
+  <div class="side-note">Free coins only — dili tinuod kwarta. Walay deposit, walay withdraw, walay cash-out.</div>
 </aside>
 
 <div class="maincol">
@@ -237,9 +237,9 @@ footer{color:#5c5340;font-size:12px;font-weight:600;text-align:center;line-heigh
 </header>
 
 <div class="wrap">
-  <section class="balance-card" aria-label="Demo coins balance">
+  <section class="balance-card" aria-label="Free coins balance">
     <div class="coin"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.2c-.6-.8-1.7-1.2-3-1.2-1.7 0-3 .9-3 2.1 0 2.9 6 1.5 6 4 0 1.2-1.3 2-3 2-1.4 0-2.6-.6-3.2-1.5"/></svg></div>
-    <div><small>DEMO COINS ONLY</small><strong id="pBal">0</strong></div>
+    <div><small>FREE COINS ONLY</small><strong id="pBal">0</strong></div>
     <div class="note">Dili tinuod kwarta. Walay GCash, deposit, o withdraw.</div>
   </section>
 
@@ -253,7 +253,7 @@ footer{color:#5c5340;font-size:12px;font-weight:600;text-align:center;line-heigh
   <!-- CARDS -->
   <section class="view" id="view-cards">
     <div class="cards-head"><h3 class="sec-title" style="margin:0">CHARACTER CARDS</h3><span class="sect-pill">18 KA MC</span></div>
-    <div class="demo-banner"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg><span>Collectible demo only — palita gamit demo coins. Sample points ra ang value, dili pang-pusta, walay cash-out ug walay real-money top-up.</span></div>
+    <div class="info-banner"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg><span>Collectible only — palita gamit free coins. Sample points ra ang value, dili pang-pusta, walay cash-out ug walay real-money top-up.</span></div>
     <div class="collection-bar"><span>MY COLLECTION<br><b id="collectionCount">0 / 18 cards</b></span><span style="margin-left:auto;text-align:right">TOTAL VALUE<br><b id="collectionValue">0 sample points</b></span></div>
     <div class="filters" id="cardFilters">
       <button data-filter="all" class="active">All</button>
@@ -275,7 +275,7 @@ footer{color:#5c5340;font-size:12px;font-weight:600;text-align:center;line-heigh
   <!-- MY BETS -->
   <section class="view" id="view-bets">
     <h3 class="sec-title">MY BETS</h3>
-    <p class="sec-sub">Open bets pwede pa nimo i-cancel — full refund sa demo coins. History naa sa ubos.</p>
+    <p class="sec-sub">Open bets pwede pa nimo i-cancel — full refund sa free coins. History naa sa ubos.</p>
     <div id="brokeBox"></div>
     <div id="betList"></div>
     <h3 class="sec-title">BET HISTORY</h3>
@@ -286,25 +286,25 @@ footer{color:#5c5340;font-size:12px;font-weight:600;text-align:center;line-heigh
   <!-- LEADERBOARD -->
   <section class="view" id="view-board">
     <h3 class="sec-title">LEADERBOARD</h3>
-    <p class="sec-sub">Demo coins ranking. Ang ubang names sample lang; imoha ra ang tinuod nga record ani nga device.</p>
+    <p class="sec-sub">Free coins ranking. Ang ubang names sample lang; imoha ra ang tinuod nga record ani nga device.</p>
     <div id="boardList"></div>
   </section>
 
   <!-- SETTLE -->
   <section class="view" id="view-settle">
-    <h3 class="sec-title">SETTLE — DEMO ADMIN</h3>
-    <p class="sec-sub">Para ni sa nagdumala: pili-a ang winner kada match aron ma-pay out ang winning demo bets (stake &times; odds) ug ma-close ang pildi.</p>
+    <h3 class="sec-title">SETTLE — ADMIN</h3>
+    <p class="sec-sub">Para ni sa nagdumala: pili-a ang winner kada match aron ma-pay out ang winning bets (stake &times; odds) ug ma-close ang pildi.</p>
     <div id="settleGate" class="pinbox">
       <label class="fl" for="adminPin">ADMIN PIN</label>
       <input class="field" id="adminPin" type="password" inputmode="numeric" maxlength="8" placeholder="Enter admin PIN">
       <p class="err" id="adminErr"></p>
       <button class="btn btn-gold" id="adminUnlock">Unlock Settle</button>
-      <p class="sec-sub" style="margin:12px 0 0">Demo admin PIN: <b>2026</b> (ilisi ra ni puhon kung tinuod na nga event tool).</p>
+      <p class="sec-sub" style="margin:12px 0 0">Admin PIN: <b>2026</b> (ilisi ra ni puhon kung tinuod na nga event tool).</p>
     </div>
     <div id="settleList" style="display:none"></div>
   </section>
 
-  <footer>MATIRA MATIBAY &bull; AHON DAY 2 Fliptop<br>Demo coins only — dili tinuod kwarta. Bets ug cards saved on this device only.</footer>
+  <footer>MATIRA MATIBAY &bull; AHON DAY 2 Fliptop<br>Free coins only — dili tinuod kwarta. Bets ug cards saved on this device only.</footer>
 </div>
 </div>
 
@@ -321,7 +321,7 @@ footer{color:#5c5340;font-size:12px;font-weight:600;text-align:center;line-heigh
   <div class="sheet">
     <div class="grab"></div>
     <h3>MATIRA <span>MATIBAY</span></h3>
-    <p class="sub">AHON DAY 2 Fliptop demo pusta. Register aron makakuha og <b>10,000 free demo coins</b>. Dili tinuod kwarta — walay deposit ug withdraw.</p>
+    <p class="sub">AHON DAY 2 Fliptop pusta. Register aron makakuha og <b>10,000 free coins</b>. Dili tinuod kwarta — walay deposit ug withdraw.</p>
     <div class="tabs">
       <button id="tabRegister" class="active">Register</button>
       <button id="tabLogin">Login</button>
@@ -346,7 +346,7 @@ footer{color:#5c5340;font-size:12px;font-weight:600;text-align:center;line-heigh
       <div class="vsline" id="slipMatch">—</div>
       <div class="oddsbig" id="slipOdds">—</div>
     </div>
-    <label class="fl" for="stakeInput">STAKE (DEMO COINS)</label>
+    <label class="fl" for="stakeInput">STAKE (FREE COINS)</label>
     <input class="field" id="stakeInput" type="number" inputmode="numeric" min="1" placeholder="0">
     <div class="chips">
       <button data-chip="100">100</button>
@@ -360,7 +360,7 @@ footer{color:#5c5340;font-size:12px;font-weight:600;text-align:center;line-heigh
       <button class="btn btn-ghost" id="slipCancel">Cancel</button>
       <button class="btn btn-red" id="slipPlace">Place Bet</button>
     </div>
-    <p class="sub" style="text-align:center;margin-top:12px">Demo coins only — dili tinuod kwarta.</p>
+    <p class="sub" style="text-align:center;margin-top:12px">Free coins only — dili tinuod kwarta.</p>
   </div>
 </div>
 
@@ -430,7 +430,7 @@ $("authGo").addEventListener("click",function(){
     users[key]={name:name,pinHash:hashPin(pin),balance:START_COINS,bets:[],cards:[]};
     saveUsers(users);
     localStorage.setItem(LS_SESSION,key);
-    toast("Welcome "+name+"! +10,000 demo coins.");
+    toast("Welcome "+name+"! +10,000 free coins.");
   }else{
     if(!users[key]){err.textContent="Walay account ana nga name. Register una.";return}
     if(users[key].pinHash!==hashPin(pin)){err.textContent="Sayop nga PIN.";return}
@@ -458,7 +458,7 @@ function renderMatches(){
   $("matchGrid").innerHTML=MATCHES.map(function(m,i){
     var closed=!!res[m.id];
     var wa=res[m.id]==="a", wb=res[m.id]==="b";
-    return '<article class="match"><div class="match-top"><span class="match-no">MATCH '+(i+1)+' &bull; DEMO ODDS</span>'
+    return '<article class="match"><div class="match-top"><span class="match-no">MATCH '+(i+1)+' &bull; ODDS</span>'
       +(closed?'<span class="status closed">SETTLED</span>':"")+'</div>'
       +'<div class="fight"><div class="fighter-name">'+esc(m.a)+(wa?'<span class="wintag">WINNER</span>':"")+'</div>'
       +'<div class="vs">VS</div>'
@@ -483,7 +483,7 @@ function openSlip(matchId,side){
   slip={matchId:matchId,side:side};
   $("slipPick").textContent=side==="a"?m.a:m.b;
   $("slipMatch").textContent=m.a+" vs "+m.b+" — AHON DAY 2";
-  $("slipOdds").textContent="Demo odds "+(side==="a"?m.oa:m.ob).toFixed(2);
+  $("slipOdds").textContent="Odds "+(side==="a"?m.oa:m.ob).toFixed(2);
   $("stakeInput").value="";$("slipErr").textContent="";
   document.querySelectorAll("[data-chip]").forEach(function(c){c.classList.remove("sel")});
   updatePayout();
@@ -510,7 +510,7 @@ $("slipPlace").addEventListener("click",function(){
   var cur=me();if(!cur||!slip)return;
   var stake=Math.floor(parseFloat($("stakeInput").value)||0), err=$("slipErr");
   if(stake<1){err.textContent="Butangi og stake, at least 1 coin.";return}
-  if(stake>cur.user.balance){err.textContent="Kulang imong demo coins. Balance: "+fmt(cur.user.balance);return}
+  if(stake>cur.user.balance){err.textContent="Kulang imong free coins. Balance: "+fmt(cur.user.balance);return}
   var m=MATCHES.filter(function(x){return x.id===slip.matchId})[0];
   var users=loadUsers(), u=users[cur.key];
   u.balance-=stake;
@@ -591,9 +591,9 @@ function renderCards(){
       +'<div class="mc-vs">vs '+esc(c.opp)+' &bull; AHON DAY 2</div>'
       +'<div class="mc-value"><span>VALUE</span><strong>'+fmt(c.value)+'</strong><em>sample points</em></div>'
       +'<button class="btn '+(isOwned?"":"btn-red ")+'btn-sm mc-buy" data-buy-card="'+c.id+'" '+(isOwned?"disabled":"")+'>'
-      +(isOwned?"OWNED":"Buy — "+fmt(c.value)+" demo coins")+'</button></div></article>';
+      +(isOwned?"OWNED":"Buy — "+fmt(c.value)+" free coins")+'</button></div></article>';
   }).join("");
-  $("cardEmpty").innerHTML=list.length?"":'<div class="empty" style="margin-top:12px">Walay cards ani nga filter. Palit una og card gamit demo coins.</div>';
+  $("cardEmpty").innerHTML=list.length?"":'<div class="empty" style="margin-top:12px">Walay cards ani nga filter. Palit una og card gamit free coins.</div>';
   document.querySelectorAll("[data-buy-card]").forEach(function(b){
     b.addEventListener("click",function(){buyCard(b.getAttribute("data-buy-card"))});
   });
@@ -604,9 +604,9 @@ function buyCard(id){
   var users=loadUsers(),u=users[cur.key];
   if(!Array.isArray(u.cards))u.cards=[];
   if(u.cards.indexOf(id)>=0){toast("Owned na nimo ang "+card.name+" card.");return}
-  if(u.balance<card.value){toast("Kulang demo coins para "+card.name+". Kinahanglan "+fmt(card.value)+", balance "+fmt(u.balance)+".");return}
+  if(u.balance<card.value){toast("Kulang free coins para "+card.name+". Kinahanglan "+fmt(card.value)+", balance "+fmt(u.balance)+".");return}
   u.balance-=card.value;u.cards.push(id);saveUsers(users);
-  toast(card.name+" card owned! -"+fmt(card.value)+" demo coins.");
+  toast(card.name+" card owned! -"+fmt(card.value)+" free coins.");
   renderAll();
 }
 document.querySelectorAll("[data-filter]").forEach(function(b){
@@ -639,13 +639,13 @@ function renderBets(){
   $("historyList").innerHTML=hist.length?hist.map(function(b){return betRow(b,false)}).join("")
     :'<div class="empty">Walay history pa. Settled ug cancelled bets makita diri.</div>';
   $("brokeBox").innerHTML=cur.user.balance<100
-    ?'<div class="demo-banner" style="margin-top:0"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg><span style="flex:1">Hurot / gamay na imong demo coins ('+fmt(cur.user.balance)+'). Reset to 10,000 free demo coins.</span></div>'
-     +'<button class="btn btn-gold" id="resetCoins" style="margin-bottom:16px">Reset Demo Coins to 10,000</button>'
+    ?'<div class="info-banner" style="margin-top:0"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></svg><span style="flex:1">Hurot / gamay na imong free coins ('+fmt(cur.user.balance)+'). Reset to 10,000 free coins.</span></div>'
+     +'<button class="btn btn-gold" id="resetCoins" style="margin-bottom:16px">Reset Free Coins to 10,000</button>'
     :"";
   var rb=$("resetCoins");
   if(rb)rb.addEventListener("click",function(){
     var users=loadUsers();users[cur.key].balance=START_COINS;saveUsers(users);
-    toast("Demo coins reset to 10,000.");renderAll();
+    toast("Free coins reset to 10,000.");renderAll();
   });
   document.querySelectorAll("[data-cancel]").forEach(function(b){
     b.addEventListener("click",function(){
@@ -677,7 +677,7 @@ var adminUnlocked=false;
 $("adminUnlock").addEventListener("click",function(){
   if($("adminPin").value.trim()===ADMIN_PIN){
     adminUnlocked=true;$("adminErr").textContent="";
-    toast("Settle unlocked (demo admin).");
+    toast("Settle unlocked.");
   }else{$("adminErr").textContent="Sayop nga admin PIN."}
   renderSettle();
 });
@@ -719,7 +719,7 @@ function settleMatch(matchId,winnerSide){
   });
   saveUsers(users);
   var m=MATCHES.filter(function(x){return x.id===matchId})[0];
-  toast("Settled: "+(winnerSide==="a"?m.a:m.b)+" wins. "+wins+" winning bet(s), "+fmt(paid)+" demo coins paid out.");
+  toast("Settled: "+(winnerSide==="a"?m.a:m.b)+" wins. "+wins+" winning bet(s), "+fmt(paid)+" free coins paid out.");
   renderAll();
 }
 
