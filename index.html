@@ -129,8 +129,8 @@ label.fl:first-child{margin-top:0}
 .mc-card.owned{outline:3px solid #ffb020;outline-offset:-7px}
 .mc-art{position:relative;aspect-ratio:4/3.35;border-bottom:3px solid #17130c;overflow:hidden;background:#fff1d4}
 .mc-art svg{display:block;width:100%;height:100%}
-.mc-tier{position:absolute;top:8px;right:8px;font-size:9.5px;font-weight:900;letter-spacing:1px;border:2.5px solid #17130c;border-radius:20px;padding:3px 8px;box-shadow:2px 2px 0 #17130c;transform:rotate(2deg);z-index:2}
-.mc-card.legendary .mc-tier{background:#ffb020}.mc-card.rare .mc-tier{background:#ff7a1a;color:#fff}.mc-card.common .mc-tier{background:#fff1d4}
+.mc-tier{position:absolute;top:38px;left:8px;font-size:9.5px;font-weight:900;letter-spacing:1px;border:2.5px solid #17130c;border-radius:20px;padding:3px 8px;box-shadow:2px 2px 0 #17130c;transform:rotate(2deg);z-index:2}
+.mc-card.s-plus .mc-tier{background:#ffb020}.mc-card.s .mc-tier{background:#ffd97a}.mc-card.a-plus .mc-tier{background:#ff7a1a;color:#fff}.mc-card.a .mc-tier{background:#ffb020}.mc-card.b-plus .mc-tier,.mc-card.b .mc-tier,.mc-card.c .mc-tier{background:#fff1d4}.mc-card.d .mc-tier{background:#17130c;color:#ffb020}.mc-card.unranked .mc-tier{background:#fffdf6}
 .mc-match{position:absolute;top:8px;left:8px;font-size:9.5px;font-weight:900;letter-spacing:1px;background:#fffdf6;border:2.5px solid #17130c;border-radius:20px;padding:3px 8px;z-index:2}
 .mc-owned{position:absolute;left:50%;bottom:9px;transform:translateX(-50%) rotate(-3deg);background:#17130c;color:#ffb020;border:2.5px solid #17130c;border-radius:20px;padding:4px 13px;font-size:11px;font-weight:900;letter-spacing:1.5px;box-shadow:2.5px 2.5px 0 rgba(23,19,12,.45);z-index:2}
 .mc-body{padding:11px 11px 12px;display:flex;flex-direction:column;gap:8px;flex:1}
@@ -257,9 +257,15 @@ footer{color:#5c5340;font-size:12px;font-weight:600;text-align:center;line-heigh
     <div class="collection-bar"><span>MY COLLECTION<br><b id="collectionCount">0 / 18 cards</b></span><span style="margin-left:auto;text-align:right">TOTAL VALUE<br><b id="collectionValue">0 sample points</b></span></div>
     <div class="filters" id="cardFilters">
       <button data-filter="all" class="active">All</button>
-      <button data-filter="legendary">Legendary</button>
-      <button data-filter="rare">Rare</button>
-      <button data-filter="common">Common</button>
+      <button data-filter="s-plus">S+ G.O.A.T.</button>
+      <button data-filter="s">S Gods</button>
+      <button data-filter="a-plus">A+ All Star</button>
+      <button data-filter="a">A</button>
+      <button data-filter="b-plus">B+</button>
+      <button data-filter="b">B</button>
+      <button data-filter="c">C</button>
+      <button data-filter="d">D</button>
+      <button data-filter="unranked">Unranked</button>
       <button data-filter="owned">Owned</button>
     </div>
     <div class="card-grid" id="cardGrid"></div>
@@ -520,24 +526,24 @@ $("slipPlace").addEventListener("click",function(){
 
 /* ---------- collectible character cards ---------- */
 var CARDS=[
- {id:"loonie",name:"LOONIE",match:1,opp:"MHOT",tier:"legendary",value:5000,bg:"#ffb020",shirt:"#17130c",accent:"#ff7a1a",skin:"#c68863",gear:"crown"},
- {id:"mhot",name:"MHOT",match:1,opp:"LOONIE",tier:"legendary",value:4800,bg:"#ff7a1a",shirt:"#fffdf6",accent:"#17130c",skin:"#8d5a3b",gear:"cap"},
- {id:"poison13",name:"POISON13",match:2,opp:"KEELAN",tier:"legendary",value:4600,bg:"#b8f0cd",shirt:"#245c36",accent:"#ffb020",skin:"#d9a066",gear:"hood"},
- {id:"keelan",name:"KEELAN",match:2,opp:"POISON13",tier:"legendary",value:4400,bg:"#ffd2c2",shirt:"#7c2d12",accent:"#fff1d4",skin:"#a66a42",gear:"beanie"},
- {id:"mzhayt",name:"MZHAYT",match:3,opp:"DIDDLE",tier:"rare",value:3200,bg:"#ffe3ae",shirt:"#d95d00",accent:"#17130c",skin:"#c68863",gear:"cap"},
- {id:"diddle",name:"DIDDLE",match:3,opp:"MZHAYT",tier:"rare",value:3000,bg:"#dbeafe",shirt:"#1d4ed8",accent:"#ffb020",skin:"#7c4a2d",gear:"shades"},
- {id:"sayadd",name:"SAYADD",match:4,opp:"ZAKI",tier:"rare",value:3100,bg:"#fde68a",shirt:"#92400e",accent:"#fffdf6",skin:"#b7794c",gear:"hood"},
- {id:"zaki",name:"ZAKI",match:4,opp:"SAYADD",tier:"rare",value:3300,bg:"#fecaca",shirt:"#991b1b",accent:"#ffb020",skin:"#d9a066",gear:"beanie"},
- {id:"blitzen",name:"BLITZEN",match:5,opp:"STEVEN",tier:"rare",value:3200,bg:"#e0e7ff",shirt:"#3730a3",accent:"#ff7a1a",skin:"#8d5a3b",gear:"cap"},
- {id:"steven",name:"STEVEN",match:5,opp:"BLITZEN",tier:"rare",value:2900,bg:"#fef3c7",shirt:"#065f46",accent:"#fff1d4",skin:"#c68863",gear:"shades"},
- {id:"sur-henyo",name:"SUR HENYO",match:6,opp:"MASTAFEAT",tier:"rare",value:3000,bg:"#ffedd5",shirt:"#9a3412",accent:"#ffb020",skin:"#a66a42",gear:"crown"},
- {id:"mastafeat",name:"MASTAFEAT",match:6,opp:"SUR HENYO",tier:"rare",value:3100,bg:"#dcfce7",shirt:"#166534",accent:"#ff7a1a",skin:"#7c4a2d",gear:"hood"},
- {id:"slockone",name:"SLOCKONE",match:7,opp:"YUNIKO",tier:"common",value:1800,bg:"#fff1d4",shirt:"#57534e",accent:"#ffb020",skin:"#d9a066",gear:"beanie"},
- {id:"yuniko",name:"YUNIKO",match:7,opp:"SLOCKONE",tier:"common",value:1600,bg:"#fce7f3",shirt:"#9d174d",accent:"#fffdf6",skin:"#c68863",gear:"cap"},
- {id:"k-ram",name:"K-RAM",match:8,opp:"3RDY",tier:"common",value:1700,bg:"#e7e5e4",shirt:"#292524",accent:"#ff7a1a",skin:"#8d5a3b",gear:"shades"},
- {id:"3rdy",name:"3RDY",match:8,opp:"K-RAM",tier:"common",value:1900,bg:"#fef9c3",shirt:"#854d0e",accent:"#17130c",skin:"#b7794c",gear:"hood"},
- {id:"article-clipted",name:"ARTICLE CLIPTED",match:9,opp:"DAVE DENVER",tier:"common",value:1600,bg:"#ffedd5",shirt:"#7c2d12",accent:"#ffb020",skin:"#a66a42",gear:"cap"},
- {id:"dave-denver",name:"DAVE DENVER",match:9,opp:"ARTICLE CLIPTED",tier:"common",value:2000,bg:"#dbeafe",shirt:"#0f3d5c",accent:"#ff7a1a",skin:"#d9a066",gear:"crown"}
+ {id:"loonie",name:"LOONIE",match:1,opp:"MHOT",tier:"s-plus",tierLabel:"G.O.A.T.s (S+)",value:10000,bg:"#ffb020",shirt:"#17130c",accent:"#ff7a1a",skin:"#c68863",gear:"crown"},
+ {id:"mhot",name:"MHOT",match:1,opp:"LOONIE",tier:"s-plus",tierLabel:"G.O.A.T.s (S+)",value:10000,bg:"#ff7a1a",shirt:"#fffdf6",accent:"#17130c",skin:"#8d5a3b",gear:"cap"},
+ {id:"poison13",name:"POISON13",match:2,opp:"KEELAN",tier:"a-plus",tierLabel:"All Star (A+)",value:6500,bg:"#b8f0cd",shirt:"#245c36",accent:"#ffb020",skin:"#d9a066",gear:"hood"},
+ {id:"keelan",name:"KEELAN",match:2,opp:"POISON13",tier:"unranked",tierLabel:"UNRANKED",value:2000,bg:"#ffd2c2",shirt:"#7c2d12",accent:"#fff1d4",skin:"#a66a42",gear:"beanie"},
+ {id:"mzhayt",name:"MZHAYT",match:3,opp:"DIDDLE",tier:"a-plus",tierLabel:"All Star (A+)",value:6500,bg:"#ffe3ae",shirt:"#d95d00",accent:"#17130c",skin:"#c68863",gear:"cap"},
+ {id:"diddle",name:"DIDDLE",match:3,opp:"MZHAYT",tier:"unranked",tierLabel:"UNRANKED",value:2000,bg:"#dbeafe",shirt:"#1d4ed8",accent:"#ffb020",skin:"#7c4a2d",gear:"shades"},
+ {id:"sayadd",name:"SAYADD",match:4,opp:"ZAKI",tier:"s",tierLabel:"Gods (S)",value:8000,bg:"#fde68a",shirt:"#92400e",accent:"#fffdf6",skin:"#b7794c",gear:"hood"},
+ {id:"zaki",name:"ZAKI",match:4,opp:"SAYADD",tier:"b-plus",tierLabel:"Above Average (B+)",value:3500,bg:"#fecaca",shirt:"#991b1b",accent:"#ffb020",skin:"#d9a066",gear:"beanie"},
+ {id:"blitzen",name:"BLITZEN",match:5,opp:"STEVEN",tier:"unranked",tierLabel:"UNRANKED",value:2000,bg:"#e0e7ff",shirt:"#3730a3",accent:"#ff7a1a",skin:"#8d5a3b",gear:"cap"},
+ {id:"steven",name:"STEVEN",match:5,opp:"BLITZEN",tier:"unranked",tierLabel:"UNRANKED",value:2000,bg:"#fef3c7",shirt:"#065f46",accent:"#fff1d4",skin:"#c68863",gear:"shades"},
+ {id:"sur-henyo",name:"SUR HENYO",match:6,opp:"MASTAFEAT",tier:"a-plus",tierLabel:"All Star (A+)",value:6500,bg:"#ffedd5",shirt:"#9a3412",accent:"#ffb020",skin:"#a66a42",gear:"crown"},
+ {id:"mastafeat",name:"MASTAFEAT",match:6,opp:"SUR HENYO",tier:"d",tierLabel:"Wack (D)",value:800,bg:"#dcfce7",shirt:"#166534",accent:"#ff7a1a",skin:"#7c4a2d",gear:"hood"},
+ {id:"slockone",name:"SLOCKONE",match:7,opp:"YUNIKO",tier:"b-plus",tierLabel:"Above Average (B+)",value:3500,bg:"#fff1d4",shirt:"#57534e",accent:"#ffb020",skin:"#d9a066",gear:"beanie"},
+ {id:"yuniko",name:"YUNIKO",match:7,opp:"SLOCKONE",tier:"c",tierLabel:"Below Average (C)",value:1500,bg:"#fce7f3",shirt:"#9d174d",accent:"#fffdf6",skin:"#c68863",gear:"cap"},
+ {id:"k-ram",name:"K-RAM",match:8,opp:"3RDY",tier:"a",tierLabel:"Well Rounded (A)",value:5000,bg:"#e7e5e4",shirt:"#292524",accent:"#ff7a1a",skin:"#8d5a3b",gear:"shades"},
+ {id:"3rdy",name:"3RDY",match:8,opp:"K-RAM",tier:"b",tierLabel:"Mid Tier (B)",value:2500,bg:"#fef9c3",shirt:"#854d0e",accent:"#17130c",skin:"#b7794c",gear:"hood"},
+ {id:"article-clipted",name:"ARTICLE CLIPTED",match:9,opp:"DAVE DENVER",tier:"unranked",tierLabel:"UNRANKED",value:2000,bg:"#ffedd5",shirt:"#7c2d12",accent:"#ffb020",skin:"#a66a42",gear:"cap"},
+ {id:"dave-denver",name:"DAVE DENVER",match:9,opp:"ARTICLE CLIPTED",tier:"unranked",tierLabel:"UNRANKED",value:2000,bg:"#dbeafe",shirt:"#0f3d5c",accent:"#ff7a1a",skin:"#d9a066",gear:"crown"}
 ];
 var cardFilter="all";
 function initials(name){var p=name.split(" ");return (p[0].charAt(0)+(p.length>1?p[1].charAt(0):p[0].charAt(1)||"")).toUpperCase()}
@@ -579,7 +585,7 @@ function renderCards(){
   $("cardGrid").innerHTML=list.map(function(c){
     var isOwned=owned.indexOf(c.id)>=0, idx=CARDS.indexOf(c);
     return '<article class="mc-card '+c.tier+(isOwned?" owned":"")+'">'
-      +'<div class="mc-art">'+cardArt(c,idx)+'<span class="mc-match">MATCH '+c.match+'</span><span class="mc-tier">'+c.tier.toUpperCase()+'</span>'
+      +'<div class="mc-art">'+cardArt(c,idx)+'<span class="mc-match">MATCH '+c.match+'</span><span class="mc-tier">'+c.tierLabel+'</span>'
       +(isOwned?'<span class="mc-owned">OWNED</span>':"")+'</div>'
       +'<div class="mc-body"><div class="mc-name">'+esc(c.name)+'</div>'
       +'<div class="mc-vs">vs '+esc(c.opp)+' &bull; AHON DAY 2</div>'
